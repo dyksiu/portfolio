@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maciej Dyks — Portfolio</title>
+  <meta name="description" content="CV — Maciej Dyks (Automatyka i Robotyka)" id="meta-description" />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121925;
+      --muted:#9fb0c3;
+      --text:#e9f0f7;
+      --line:#223042;
+      --accent:#77b7ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+
+      
+      --dur: 240ms;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(119,183,255,.18), transparent 60%),
+                  radial-gradient(900px 600px at 80% 10%, rgba(100,255,197,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    .topbar{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a{
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+    }
+
+   
+    .nav a.active{
+      border-color: rgba(119,183,255,.75);
+      background: rgba(119,183,255,.12);
+    }
+
+    .topbar-right{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .lang-switch{
+      display:flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .lang-btn{
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .lang-btn.is-active{
+      background: rgba(119,183,255,.12);
+      color: var(--text);
+    }
+
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 900px){
+      .grid{
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card{
+      background: rgba(18,25,37,.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header{
+      display:flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    
+    .avatar{
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      flex: 0 0 auto;
+    }
+
+    h1{
+      font-size: 28px;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .subtitle{
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact{
+      margin-top: 14px;
+      display:grid;
+      gap: 10px;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .pill .label{ color: var(--muted); }
+    .pill .value{ font-weight: 600; }
+
+    .section-title{
+      font-size: 14px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .lead{
+      margin: 0;
+      color: #dbe6f3;
+      font-size: 15px;
+    }
+
+    .list{
+      display:grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .item{
+      padding: 14px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.02);
+    }
+
+    .item-top{
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item h3{
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .meta{
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .role{
+      margin: 6px 0 0;
+      color: #dfe9f6;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    ul{
+      margin: 10px 0 0 18px;
+      color: #d6e1f0;
+    }
+    li{ margin: 6px 0; }
+
+    .footnote{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+   
+    .projects-grid{
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .project-actions{
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn:hover{
+      text-decoration:none;
+      border-color: rgba(119,183,255,.5);
+    }
+
+    .proj-desc{
+      margin: 10px 0 0;
+      color: #dbe6f3;
+      font-size: 14px;
+    }
+
+    .tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag{
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+   
+    .hidden{ display:none !important; }
+
+    .view-stack{
+      position: relative;
+      transition: height var(--dur) var(--ease);
+    }
+
+    .view{
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+      will-change: opacity, transform;
+    }
+
+    .view.pre-enter{
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .view.is-leaving{
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .view, .view-stack{ transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand" data-i18n="brand">Maciej Dyks • CV</div>
+
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Nawigacja" data-i18n-aria-label="navAria">
+          <a href="#o-mnie" data-i18n="navAbout">O mnie</a>
+          <a href="#wyksztalcenie" data-i18n="navEducation">Wykształcenie</a>
+          <a href="#doswiadczenie" data-i18n="navExperience">Doświadczenie</a>
+          <a href="#projekty" data-i18n="navProjects">Projekty</a>
+        </nav>
+
+        <div class="lang-switch" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="pl">PL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      
+      <aside class="card">
+        <div class="header">
+
+          
+
+          <div>
+            <h1>Maciej Dyks</h1>
+            <div class="subtitle" data-i18n="subtitle1">Inżynier Automatyki i Robotyki</div>
+            <div class="subtitle" data-i18n="subtitle2">Specjalność: Systemy Wizyjne</div>
+          </div>
+        </div>
+
+        <div class="contact" aria-label="Kontakt" data-i18n-aria-label="contactAria">
+          <div class="pill">
+            <span class="label" data-i18n="phoneLabel">Telefon</span>
+            <span class="value">+48 669 332 033</span>
+          </div>
+          <div class="pill">
+            <span class="label" data-i18n="locationLabel">Lokalizacja</span>
+            <span class="value">61-392 Poznań</span>
+          </div>
+          <div class="pill">
+            <span class="label" data-i18n="emailLabel">E-mail</span>
+            <span class="value">maciekdyks@wp.pl</span>
+          </div>
+          <div class="pill">
+            <span class="label" data-i18n="githubLabel">GitHub</span>
+            <a class="value" href="https://github.com/dyksiu" target="_blank" rel="noopener noreferrer">
+              github.com/dyksiu
+            </a>
+          </div>
+        </div>
+
+        <div class="footnote">© 2026 Maciej Dyks</div>
+      </aside>
+
+      
+      <main class="card">
+
+        <div id="view-stack" class="view-stack">
+
+          
+          <div id="cv-view" class="view">
+            <section id="o-mnie">
+              <h2 class="section-title" data-i18n="aboutTitle">O mnie</h2>
+              <p class="lead" data-i18n="aboutLead">
+                Student studiów magisterskich na kierunku Automatyka i Robotyka (specjalność: systemy wizyjne).
+                Inżynier Automatyki i Robotyki z ponad rocznym doświadczeniem zawodowym w utrzymaniu ruchu oraz systemach BMS (WAGO, Siemens).
+                Chętnie podejmę się nowych wyzwań, aby wykorzystać nabytą wiedzę w praktyce.
+              </p>
+            </section>
+
+            <section id="wyksztalcenie" style="margin-top:18px;">
+              <h2 class="section-title" data-i18n="educationTitle">Wykształcenie</h2>
+              <div class="list">
+                <div class="item">
+                  <div class="item-top">
+                    <h3>Politechnika Poznańska — Automatyka i Robotyka</h3>
+                    <div class="meta">03.2025 – obecnie</div>
+                  </div>
+                  <div class="role" data-i18n="edu1Role">Studia magisterskie • specjalność: Systemy wizyjne</div>
+                  <div class="role" data-i18n="edu1Thesis">Praca dyplomowa: Analiza algorytmów wizyjnych w systemie wsparcia i ostrzegania kierowcy pojazdu podczas poruszania się po płaszczyznach lotniskowych</div>
+                </div>
+
+                <div class="item">
+                  <div class="item-top">
+                    <h3>Politechnika Poznańska — Automatyka i Robotyka</h3>
+                    <div class="meta">10.2021 – 02.2025</div>
+                  </div>
+                  <div class="role" data-i18n="edu2Role">Studia inżynierskie</div>
+                  <div class="role" data-i18n="edu2Thesis">Praca dyplomowa: Porównanie algorytmów ADRC i PID w sterowaniu pewnej klasy układów mechanicznych</div>
+                </div>
+
+                <div class="item">
+                  <div class="item-top">
+                    <h3>I LO im. Kazimierza Wielkiego w Wałczu</h3>
+                    <div class="meta">09.2018 – 05.2021</div>
+                  </div>
+                  <div class="role" data-i18n="edu3Role">Klasa matematyczno-fizyczna</div>
+                </div>
+              </div>
+            </section>
+
+            <section id="doswiadczenie" style="margin-top:18px;">
+              <h2 class="section-title" data-i18n="experienceTitle">Doświadczenie</h2>
+              <div class="list">
+                <div class="item">
+                  <div class="item-top">
+                    <h3>Proeko Zarządzamy Energią</h3>
+                    <div class="meta">10.2024 – obecnie</div>
+                  </div>
+                  <div class="role" data-i18n="exp1Role">Młodszy automatyk</div>
+                  <ul>
+                    <li data-i18n="exp1Li1">Konfiguracja i utrzymanie systemu BMS Ozaqo — tworzenie wizualizacji, HVAC, oświetlenia, alarmy i poziomy dostępu</li>
+                    <li data-i18n="exp1Li2">Konfiguracja i utrzymanie systemu BMS Siemens Desigo - tworzenie wizualizacji, HVAC, DALI, KNX, harmonogramy</li>
+                    <li data-i18n="exp1Li3">Programowanie sterowników WAGO (PFC200) w Codesys V2.3 oraz V3.5</li>
+                    <li data-i18n="exp1Li4">Programowanie i konfiguracja sterowników Siemens PXC i DXR w Xworks Plus oraz ABT SITE</li>
+                    <li data-i18n="exp1Li5">Uruchomienia obiektowe systemu BMS</li>
+                    <li data-i18n="exp1Li6">Praca ze schematami elektrycznymi w SEE Electrical</li>
+                    <li data-i18n="exp1Li7">Tworzenie dokumentacji technicznej oraz powykonawczej</li>
+                  </ul>
+                </div>
+
+                <div class="item">
+                  <div class="item-top">
+                    <h3>DRUT-PLAST PRODUKCJA Sp. z o.o.</h3>
+                    <div class="meta">07.2024 – 08.2024</div>
+                  </div>
+                  <div class="role" data-i18n="exp2Role">Praktykant automatyk</div>
+                  <ul>
+                    <li data-i18n="exp2Li1">Budowa i konfiguracja stanowiska testowego w TIA Portal z panelem HMI Simatic TP1200</li>
+                    <li data-i18n="exp2Li2">Projekt wizualizacji interfejsu nawijarki (ekrany procesu, alarmów i receptury) na HMI TP1200</li>
+                    <li data-i18n="exp2Li3">Diagnozowanie i usuwanie usterek maszyn produkujących kable i przewody</li>
+                    <li data-i18n="exp2Li4">Praca ze schematami elektrycznymi w SEE Electrical</li>
+                  </ul>
+                </div>
+
+                <div class="item">
+                  <div class="item-top">
+                    <h3>Albatros Aluminium</h3>
+                    <div class="meta">07.2024 – 08.2024</div>
+                  </div>
+                  <div class="role" data-i18n="exp3Role">Automatyk (staż) — utrzymanie ruchu</div>
+                  <ul>
+                    <li data-i18n="exp3Li1">Implementacja programów PLC z wykorzystaniem sterowników Allen Bradley</li>
+                    <li data-i18n="exp3Li2">Diagnozowanie i usuwanie usterek maszyn produkujących profile aluminiowe</li>
+                    <li data-i18n="exp3Li3">Praca ze schematami elektrycznymi</li>
+                  </ul>
+                </div>
+
+                <div class="item">
+                  <div class="item-top">
+                    <h3>Pizzeria SI</h3>
+                    <div class="meta">06.2021 – 09.2021</div>
+                  </div>
+                  <div class="role" data-i18n="exp4Role">Sprzedawca / kierowca</div>
+                  <ul>
+                    <li data-i18n="exp4Li1">Kontakt z klientem</li>
+                    <li data-i18n="exp4Li2">Obsługa terminala płatniczego</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          
+          <div id="projects-view" class="view hidden">
+            <section id="projekty">
+              <h2 class="section-title" data-i18n="projectsTitle">Projekty</h2>
+
+              <div class="projects-grid">
+
+              <!-- Projekt 1 -->
+                <div class="item">
+                  <div class="item-top">
+                    <h3 data-i18n="proj1Title">Gra PONG z agentem AI - Arduino</h3>
+                    <div class="meta">2025</div>
+                  </div>
+
+                  <p class="proj-desc" data-i18n="proj1Desc">
+                    Projekt pokazuje możliwość zaimplementowania modelu uczenia maszynowego na system wbudowany w postaci Ardunio UNO R3. Gra Pong umożliwia pojedynek z agenetem AI wytrenowanym metodą uczenia ze wzmocnieniem (Reinforcement Learning).
+                  </p>
+
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Arduino</span>
+					<span class="tag">Machine Learning</span>
+                    <span class="tag">Reinforcement Learning</span>
+					<span class="tag">AI</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a class="btn" href="https://github.com/dyksiu/pong_with_ai_arduino" target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </div>
+                </div>
+
+
+                <!-- Projekt 1 -->
+                <div class="item">
+                  <div class="item-top">
+                    <h3 data-i18n="proj2Title">System do mierzenia zanieczyszczeń w budynku</h3>
+                    <div class="meta">2025</div>
+                  </div>
+
+                  <p class="proj-desc" data-i18n="proj2Desc">
+                    System monitoringu jakości powietrza w pomieszczeniach: mikrokontrolery zbierają odczyty z czujników i przesyłają je do aplikacji webowej. Dashboard pokazuje dane w czasie rzeczywistym i umożliwia ich zapis do analizy.
+                  </p>
+
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Arduino</span>
+					<span class="tag">JavaScript</span>
+                    <span class="tag">Flask</span>
+					<span class="tag">Socket.IO</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a class="btn" href="https://github.com/dyksiu/smart_sensors_project" target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Projekt 2 -->
+                <div class="item">
+                  <div class="item-top">
+                    <h3 data-i18n="proj3Title">Wizyjny system detekcji świateł drogowych z wykorzystaniem YOLOv8</h3>
+                    <div class="meta">2025</div>
+                  </div>
+
+                  <p class="proj-desc" data-i18n="proj3Desc">
+                    Projekt skupia się na detekcji świateł drogowych z wykorzystaniem YOLOv8 w czasie rzeczywistym. W projekcie pokazano, że możliwe jest przeniesienie detekcji na platformy wbudowane.
+                  </p>
+
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Machine Learning</span>
+					<span class="tag">AI</span>
+					<span class="tag">Embedded System</span>
+					<span class="tag">Computer Vision</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a class="btn" href="https://github.com/dyksiu/yolov8-traffic_light_detection_with_Arduino" target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </div>
+                </div>
+				
+				
+				 <!-- Projekt 3 -->
+                <div class="item">
+                  <div class="item-top">
+                    <h3 data-i18n="proj4Title">Projekt automatycznej bramy wjazdowej</h3>
+                    <div class="meta">2024</div>
+                  </div>
+
+                  <p class="proj-desc" data-i18n="proj4Desc">
+                    Projekt koncepcyjno-wykonawczy automatycznej bramy wjazdowej: dobór napędu i zabezpieczeń, schematy elektryczne oraz lista materiałowa z kosztorysem. W dokumentacji uwzględniono kluczowe normy i wytyczne.
+                  </p>
+
+                  <div class="tags">
+                    <span class="tag">SeeElectrical</span>
+                    <span class="tag">AKPiA</span>
+					<span class="tag">PLC</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a class="btn" href="https://drive.google.com/drive/folders/1m2MnrR17xOtOGgNz-UGuWxVHEuQThig-?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                      <span data-i18n="projectDocsBtn">Dokumentacja projektowa</span>
+                    </a>
+                  </div>
+                </div>
+				
+				 <!-- Projekt 4 -->
+                <div class="item">
+                  <div class="item-top">
+                    <h3 data-i18n="proj5Title">System do oceny wysokości detali</h3>
+                    <div class="meta">2024</div>
+                  </div>
+
+                  <p class="proj-desc" data-i18n="proj5Desc">
+                    Stanowisko do automatycznej oceny wysokości detali: integracja czujników z PLC oraz wizualizacja w SCADA. Opracowanie logiki pomiaru, sygnalizacji stanów i dokumentacji elektrycznej.
+                  </p>
+
+                  <div class="tags">
+                    <span class="tag">SeeElectrical</span>
+                    <span class="tag">AKPiA</span>
+					<span class="tag">PLC</span>
+					<span class="tag">SCADA</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a class="btn" href="https://drive.google.com/drive/folders/1Jqmoib0p7u7dGcwNFYJz16kYdN51d7iC" target="_blank" rel="noopener noreferrer">
+                      <span data-i18n="projectDocsBtn">Dokumentacja projektowa</span>
+                    </a>
+                  </div>
+                </div>
+				
+				 <!-- Projekt 5 -->
+                <div class="item">
+                  <div class="item-top">
+                    <h3 data-i18n="proj6Title">Planowanie trajektorii i zadań manipulatorów</h3>
+                    <div class="meta">2024</div>
+                  </div>
+
+                  <p class="proj-desc" data-i18n="proj6Desc">
+                   Symulacje i programowanie robota ABB w RobotStudio: planowanie trajektorii i sekwencji pick-and-place. Analiza kolizji oraz dobór parametrów ruchu pod kątem stabilności i czasu cyklu.
+                  </p>
+
+                  <div class="tags">
+                    <span class="tag">RobotStudio</span>
+                    <span class="tag">ABB</span>
+					<span class="tag">Trajectory planning</span>
+					<span class="tag">6 DOF Manipulator</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a class="btn" href="https://www.youtube.com/watch?v=TzX-azJG7Ds" target="_blank" rel="noopener noreferrer">
+                      <span data-i18n="projectOneBtn">Projekt I</span>
+                    </a>
+					<a class="btn" href="https://www.youtube.com/watch?v=z-zuooW4V4I" target="_blank" rel="noopener noreferrer">
+                      <span data-i18n="projectTwoBtn">Projekt II</span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      pl: {
+        pageTitle: "Maciej Dyks — Portfolio",
+        metaDescription: "CV — Maciej Dyks (Automatyka i Robotyka)",
+        brand: "Maciej Dyks • CV",
+        navAria: "Nawigacja",
+        contactAria: "Kontakt",
+        navAbout: "O mnie",
+        navEducation: "Wykształcenie",
+        navExperience: "Doświadczenie",
+        navProjects: "Projekty",
+        subtitle1: "Inżynier Automatyki i Robotyki",
+        subtitle2: "Specjalność: Systemy Wizyjne",
+        phoneLabel: "Telefon",
+        locationLabel: "Lokalizacja",
+        emailLabel: "E-mail",
+        githubLabel: "GitHub",
+        aboutTitle: "O mnie",
+        aboutLead: "Student studiów magisterskich na kierunku Automatyka i Robotyka (specjalność: systemy wizyjne). Inżynier Automatyki i Robotyki z ponad rocznym doświadczeniem zawodowym w utrzymaniu ruchu oraz systemach BMS (WAGO, Siemens). Chętnie podejmę się nowych wyzwań, aby wykorzystać nabytą wiedzę w praktyce.",
+        educationTitle: "Wykształcenie",
+        experienceTitle: "Doświadczenie",
+        projectsTitle: "Projekty",
+        edu1Role: "Studia magisterskie • specjalność: Systemy wizyjne",
+        edu1Thesis: "Praca dyplomowa: Analiza algorytmów wizyjnych w systemie wsparcia i ostrzegania kierowcy pojazdu podczas poruszania się po płaszczyznach lotniskowych",
+        edu2Role: "Studia inżynierskie",
+        edu2Thesis: "Praca dyplomowa: Porównanie algorytmów ADRC i PID w sterowaniu pewnej klasy układów mechanicznych",
+        edu3Role: "Klasa matematyczno-fizyczna",
+        exp1Role: "Młodszy automatyk",
+        exp1Li1: "Konfiguracja i utrzymanie systemu BMS Ozaqo — tworzenie wizualizacji, HVAC, oświetlenia, alarmy i poziomy dostępu",
+        exp1Li2: "Konfiguracja i utrzymanie systemu BMS Siemens Desigo — tworzenie wizualizacji, HVAC, DALI, KNX, harmonogramy",
+        exp1Li3: "Programowanie sterowników WAGO (PFC200) w Codesys V2.3 oraz V3.5",
+        exp1Li4: "Programowanie i konfiguracja sterowników Siemens PXC i DXR w Xworks Plus oraz ABT SITE",
+        exp1Li5: "Uruchomienia obiektowe systemu BMS",
+        exp1Li6: "Praca ze schematami elektrycznymi w SEE Electrical",
+        exp1Li7: "Tworzenie dokumentacji technicznej oraz powykonawczej",
+        exp2Role: "Praktykant automatyk",
+        exp2Li1: "Budowa i konfiguracja stanowiska testowego w TIA Portal z panelem HMI Simatic TP1200",
+        exp2Li2: "Projekt wizualizacji interfejsu nawijarki (ekrany procesu, alarmów i receptury) na HMI TP1200",
+        exp2Li3: "Diagnozowanie i usuwanie usterek maszyn produkujących kable i przewody",
+        exp2Li4: "Praca ze schematami elektrycznymi w SEE Electrical",
+        exp3Role: "Automatyk (staż) — utrzymanie ruchu",
+        exp3Li1: "Implementacja programów PLC z wykorzystaniem sterowników Allen Bradley",
+        exp3Li2: "Diagnozowanie i usuwanie usterek maszyn produkujących profile aluminiowe",
+        exp3Li3: "Praca ze schematami elektrycznymi",
+        exp4Role: "Sprzedawca / kierowca",
+        exp4Li1: "Kontakt z klientem",
+        exp4Li2: "Obsługa terminala płatniczego",
+        proj1Title: "Gra PONG z agentem AI - Arduino",
+        proj1Desc: "Projekt pokazuje możliwość zaimplementowania modelu uczenia maszynowego na system wbudowany w postaci Arduino UNO R3. Gra Pong umożliwia pojedynek z agentem AI wytrenowanym metodą uczenia ze wzmocnieniem (Reinforcement Learning).",
+        proj2Title: "System do mierzenia zanieczyszczeń w budynku",
+        proj2Desc: "System monitoringu jakości powietrza w pomieszczeniach: mikrokontrolery zbierają odczyty z czujników i przesyłają je do aplikacji webowej. Dashboard pokazuje dane w czasie rzeczywistym i umożliwia ich zapis do analizy.",
+        proj3Title: "Wizyjny system detekcji świateł drogowych z wykorzystaniem YOLOv8",
+        proj3Desc: "Projekt skupia się na detekcji świateł drogowych z wykorzystaniem YOLOv8 w czasie rzeczywistym. W projekcie pokazano, że możliwe jest przeniesienie detekcji na platformy wbudowane.",
+        proj4Title: "Projekt automatycznej bramy wjazdowej",
+        proj4Desc: "Projekt koncepcyjno-wykonawczy automatycznej bramy wjazdowej: dobór napędu i zabezpieczeń, schematy elektryczne oraz lista materiałowa z kosztorysem. W dokumentacji uwzględniono kluczowe normy i wytyczne.",
+        proj5Title: "System do oceny wysokości detali",
+        proj5Desc: "Stanowisko do automatycznej oceny wysokości detali: integracja czujników z PLC oraz wizualizacja w SCADA. Opracowanie logiki pomiaru, sygnalizacji stanów i dokumentacji elektrycznej.",
+        proj6Title: "Planowanie trajektorii i zadań manipulatorów",
+        proj6Desc: "Symulacje i programowanie robota ABB w RobotStudio: planowanie trajektorii i sekwencji pick-and-place. Analiza kolizji oraz dobór parametrów ruchu pod kątem stabilności i czasu cyklu.",
+        projectDocsBtn: "Dokumentacja projektowa",
+        projectOneBtn: "Projekt I",
+        projectTwoBtn: "Projekt II"
+      },
+      en: {
+        pageTitle: "Maciej Dyks — Portfolio",
+        metaDescription: "Resume — Maciej Dyks (Automation and Robotics)",
+        brand: "Maciej Dyks • Resume",
+        navAria: "Navigation",
+        contactAria: "Contact",
+        navAbout: "About",
+        navEducation: "Education",
+        navExperience: "Experience",
+        navProjects: "Projects",
+        subtitle1: "Automation and Robotics Engineer",
+        subtitle2: "Specialization: Vision Systems",
+        phoneLabel: "Phone",
+        locationLabel: "Location",
+        emailLabel: "E-mail",
+        githubLabel: "GitHub",
+        aboutTitle: "About Me",
+        aboutLead: "Master's student in Automation and Robotics (specialization: vision systems). Automation and Robotics Engineer with over one year of professional experience in maintenance engineering and BMS systems (WAGO, Siemens). I am eager to take on new challenges and apply my knowledge in practice.",
+        educationTitle: "Education",
+        experienceTitle: "Experience",
+        projectsTitle: "Projects",
+        edu1Role: "Master's degree • specialization: Vision Systems",
+        edu1Thesis: "Thesis: Analysis of vision algorithms in a support and warning system for a vehicle driver moving on airport surfaces",
+        edu2Role: "Bachelor of Engineering degree",
+        edu2Thesis: "Thesis: Comparison of ADRC and PID algorithms in the control of a certain class of mechanical systems",
+        edu3Role: "Mathematics and Physics class",
+        exp1Role: "Junior Automation Engineer",
+        exp1Li1: "Configuration and maintenance of the Ozaqo BMS system — visualizations, HVAC, lighting, alarms, and access levels",
+        exp1Li2: "Configuration and maintenance of the Siemens Desigo BMS system — visualizations, HVAC, DALI, KNX, and schedules",
+        exp1Li3: "Programming WAGO controllers (PFC200) in Codesys V2.3 and V3.5",
+        exp1Li4: "Programming and configuration of Siemens PXC and DXR controllers in Xworks Plus and ABT SITE",
+        exp1Li5: "On-site commissioning of BMS systems",
+        exp1Li6: "Working with electrical schematics in SEE Electrical",
+        exp1Li7: "Preparing technical and as-built documentation",
+        exp2Role: "Automation Intern",
+        exp2Li1: "Building and configuring a test station in TIA Portal with a Simatic TP1200 HMI panel",
+        exp2Li2: "Designing the coiler interface visualization (process, alarm, and recipe screens) for the TP1200 HMI",
+        exp2Li3: "Diagnosing and repairing failures in cable and wire production machines",
+        exp2Li4: "Working with electrical schematics in SEE Electrical",
+        exp3Role: "Automation Intern — Maintenance",
+        exp3Li1: "Implementing PLC programs using Allen-Bradley controllers",
+        exp3Li2: "Diagnosing and repairing failures in machines producing aluminum profiles",
+        exp3Li3: "Working with electrical schematics",
+        exp4Role: "Sales Assistant / Delivery Driver",
+        exp4Li1: "Customer service",
+        exp4Li2: "Payment terminal operation",
+        proj1Title: "PONG Game with an AI Agent - Arduino",
+        proj1Desc: "This project demonstrates the possibility of implementing a machine learning model on an embedded system based on the Arduino UNO R3. The Pong game allows the user to compete against an AI agent trained with reinforcement learning.",
+        proj2Title: "Indoor Air Pollution Monitoring System",
+        proj2Desc: "An indoor air quality monitoring system in which microcontrollers collect sensor readings and send them to a web application. The dashboard displays real-time data and allows it to be stored for further analysis.",
+        proj3Title: "Vision-Based Traffic Light Detection System Using YOLOv8",
+        proj3Desc: "This project focuses on real-time traffic light detection using YOLOv8. It demonstrates that the detection pipeline can be transferred to embedded platforms.",
+        proj4Title: "Automatic Entrance Gate Design",
+        proj4Desc: "A conceptual and implementation design of an automatic entrance gate: drive and safety component selection, electrical schematics, and a bill of materials with cost estimation. The documentation includes key standards and guidelines.",
+        proj5Title: "Detail Height Evaluation System",
+        proj5Desc: "A station for automatic evaluation of detail height: sensor integration with PLCs and visualization in SCADA. Development of measurement logic, status signaling, and electrical documentation.",
+        proj6Title: "Trajectory Planning and Task Programming for Manipulators",
+        proj6Desc: "ABB robot simulations and programming in RobotStudio: trajectory planning and pick-and-place task sequencing. Collision analysis and motion parameter selection focused on stability and cycle time.",
+        projectDocsBtn: "Project documentation",
+        projectOneBtn: "Project I",
+        projectTwoBtn: "Project II"
+      }
+    };
+
+    const cvView = document.getElementById("cv-view");
+    const projectsView = document.getElementById("projects-view");
+    const stack = document.getElementById("view-stack");
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const metaDescription = document.getElementById("meta-description");
+
+    let currentView = cvView;
+
+    function setStackHeightTo(el) {
+      stack.style.height = el.scrollHeight + "px";
+    }
+
+    function switchTo(nextView) {
+      if (nextView === currentView) return;
+
+      const prev = currentView;
+      const next = nextView;
+
+      next.classList.remove("hidden");
+      next.classList.add("pre-enter");
+
+      const prevH = prev.scrollHeight;
+      const nextH = next.scrollHeight;
+
+      stack.style.height = prevH + "px";
+      void stack.offsetHeight;
+
+      requestAnimationFrame(() => {
+        stack.style.height = nextH + "px";
+        prev.classList.add("is-leaving");
+        next.classList.remove("pre-enter");
+      });
+
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        prev.classList.add("hidden");
+        prev.classList.remove("is-leaving");
+        currentView = next;
+        setStackHeightTo(currentView);
+      };
+
+      prev.addEventListener("transitionend", finish, { once: true });
+      setTimeout(finish, 400);
+    }
+
+    function renderView() {
+      const hash = window.location.hash || "#o-mnie";
+      const isProjects = (hash === "#projekty");
+
+      document.querySelectorAll(".nav a").forEach(a => {
+        const href = a.getAttribute("href");
+        const activeHref = isProjects ? "#projekty" : hash;
+        a.classList.toggle("active", href === activeHref);
+      });
+
+      switchTo(isProjects ? projectsView : cvView);
+
+      const targetSelector = isProjects ? "#projekty" : hash;
+      const target = document.querySelector(targetSelector);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+      }
+    }
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.pl;
+
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+      if (metaDescription) {
+        metaDescription.setAttribute("content", dict.metaDescription);
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-aria-label]").forEach(el => {
+        const key = el.dataset.i18nAriaLabel;
+        if (dict[key]) {
+          el.setAttribute("aria-label", dict[key]);
+        }
+      });
+
+      langButtons.forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.lang === lang);
+      });
+
+      localStorage.setItem("portfolioLanguage", lang);
+
+      requestAnimationFrame(() => setStackHeightTo(currentView));
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    window.addEventListener("hashchange", renderView);
+    window.addEventListener("resize", () => setStackHeightTo(currentView));
+
+    const savedLanguage = localStorage.getItem("portfolioLanguage") || "pl";
+
+    setStackHeightTo(currentView);
+    renderView();
+    applyLanguage(savedLanguage);
+  </script>
+</body>
+</html>
